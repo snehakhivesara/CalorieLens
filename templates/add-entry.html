@@ -1,0 +1,60 @@
+<div class="view-container" style="background-color: var(--card-bg);">
+    <div class="app-header" style="border-bottom: none; padding-bottom: 0;">
+        <div class="header-with-back" style="margin-bottom: 0;">
+            <button class="back-btn" ng-click="goBack()"><i class="ph ph-arrow-left"></i></button>
+            <h2 style="font-size: 1.25rem;">Add Meal</h2>
+        </div>
+    </div>
+
+    <div class="add-entry-view">
+        <p class="text-muted mb-4" style="font-size: 0.875rem;">Snap a photo of your food or upload from gallery.</p>
+
+        <!-- Hidden File Input -->
+        <!-- Use accept="image/*" and capture="environment" to prefer rear camera on mobile -->
+        <input type="file" id="cameraInput" class="hidden-file-input" accept="image/*" capture="environment" onchange="window.onFileSelected(this)">
+
+        <div class="image-upload-area" ng-click="triggerFileInput()">
+            <div ng-if="!imagePreview && !isProcessing" style="text-align: center;">
+                <i class="ph ph-camera-plus" style="color: var(--primary);"></i>
+                <p>Tap to open camera</p>
+            </div>
+            
+            <img ng-if="imagePreview" ng-src="{{imagePreview}}" class="preview" alt="Food preview">
+
+            <div class="loading-overlay" ng-if="isProcessing">
+                <div class="spinner"></div>
+                <p style="color: var(--primary-dark); font-weight: 500;">Analyzing food...</p>
+            </div>
+        </div>
+
+        <!-- AI Result Section -->
+        <div class="ai-result-card" ng-if="aiResult" style="animation: slideUp 0.3s ease-out;">
+            <i class="ph-fill ph-magic-wand ai-icon"></i>
+            <div class="ai-result-content">
+                <h4>{{aiResult.name}}</h4>
+                <p>{{aiResult.confidenceScore}}% Match &bull; {{aiResult.baseCalories}} cal</p>
+            </div>
+        </div>
+
+        <div ng-if="aiResult" style="animation: slideUp 0.4s ease-out;">
+            <div class="input-group">
+                <label>Add Details / Modifiers (Optional)</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" class="input-control" ng-model="$parent.manualInput" ng-change="updateCalories()" placeholder="e.g., 'extra butter', '2 tbsp sugar'">
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    We'll adjust the calories based on your input.
+                </p>
+            </div>
+
+            <div class="summary-card" style="margin: 1.5rem 0; padding: 1rem; text-align: center; background: var(--bg-color); color: var(--text-main); border: 1px solid #E5E7EB; box-shadow: none;">
+                <div class="summary-title" style="color: var(--text-muted);">ESTIMATED CALORIES</div>
+                <div class="summary-calories" style="color: var(--primary-dark); margin-bottom: 0.5rem; font-size: 2rem;">{{finalCalories}}</div>
+                <div style="font-size: 0.875rem; color: var(--text-muted);">{{calorieDetails}}</div>
+            </div>
+
+            <button class="btn btn-primary" ng-click="saveEntry()">Save Entry</button>
+        </div>
+        
+    </div>
+</div>

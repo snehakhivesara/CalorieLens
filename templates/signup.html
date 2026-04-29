@@ -1,0 +1,65 @@
+<div class="auth-container">
+    <div class="auth-header">
+        <h1><i class="ph-fill ph-camera"></i> CalorieLens</h1>
+        <p class="text-muted">Create an account</p>
+    </div>
+
+    <form ng-submit="signup()">
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" class="input-control" ng-model="user.name" required placeholder="John Doe">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" class="input-control" ng-model="user.email" required placeholder="john@example.com">
+        </div>
+
+        <div class="flex gap-2">
+            <div class="input-group" style="flex: 1;">
+                <label>Age</label>
+                <input type="number" class="input-control" ng-model="user.age" required placeholder="25">
+            </div>
+            <div class="input-group" style="flex: 1;">
+                <label>Gender</label>
+                <select class="input-control" ng-model="user.gender" required>
+                    <option value="">Select...</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex gap-2">
+            <div class="input-group" style="flex: 1;">
+                <label>Height (cm)</label>
+                <input type="number" class="input-control" ng-model="user.height" required placeholder="175">
+            </div>
+            <div class="input-group" style="flex: 1;">
+                <label>Weight (kg)</label>
+                <input type="number" class="input-control" ng-model="user.weight" required placeholder="70">
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" class="input-control" ng-model="user.password" required placeholder="Create a password">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" class="input-control" ng-model="user.confirmPassword" required placeholder="Confirm password">
+        </div>
+        
+        <div class="mb-4" style="color: var(--danger); font-size: 0.875rem;" ng-if="error">
+            {{error}}
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4">Sign Up</button>
+    </form>
+
+    <div class="text-center mt-4" style="margin-top: 2rem;">
+        <p class="text-muted" style="font-size: 0.875rem;">Already have an account? <a href="#!/login" style="color: var(--primary); font-weight: 600; text-decoration: none;">Log In</a></p>
+    </div>
+</div>

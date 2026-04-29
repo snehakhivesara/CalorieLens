@@ -1,0 +1,46 @@
+<div class="app-header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="ph-fill ph-camera" style="color: var(--primary); font-size: 1.5rem;"></i>
+        <h2>Hi, {{user.name.split(' ')[0] || 'User'}}!</h2>
+    </div>
+    <button class="logout-btn" ng-click="logout()" title="Log Out">
+        <i class="ph ph-sign-out"></i>
+    </button>
+</div>
+
+<div class="summary-card">
+    <div class="summary-title">TODAY'S CALORIES</div>
+    <div class="summary-calories">{{totalCalories}}</div>
+    <div class="summary-chart-container">
+        <canvas id="weeklyChart"></canvas>
+    </div>
+</div>
+
+<div class="timeline-container">
+    <div class="timeline-date-divider">
+        <span>TODAY</span>
+    </div>
+
+    <div class="empty-state" ng-if="logs.length === 0">
+        <i class="ph ph-bowl-food"></i>
+        <p>No meals logged yet today.</p>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem;">Tap the button below to add your first meal!</p>
+    </div>
+
+    <div class="log-entry" ng-repeat="log in logs | orderBy:'-timestamp'">
+        <div class="log-time">{{formatTime(log.timestamp)}}</div>
+        <div class="log-bubble">
+            <div class="log-content">
+                <h4>{{log.foodName}}</h4>
+                <p ng-if="log.manualInput"><i class="ph ph-plus" style="font-size: 0.75rem;"></i> {{log.manualInput}}</p>
+            </div>
+            <div class="log-calories">{{log.calories}} cal</div>
+        </div>
+    </div>
+</div>
+
+<div class="fab-container">
+    <a href="#!/add-entry" class="fab" style="text-decoration: none;">
+        <i class="ph ph-plus"></i>
+    </a>
+</div>
